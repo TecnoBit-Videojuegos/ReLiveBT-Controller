@@ -50,3 +50,24 @@ jobs:
           build/ota/ota_data_initial.bin
           build/BlueRetro*.bin
         if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+    - name: Download PS1 firmware
+      uses: actions/download-artifact@v4
+      with:
+        name: hw2_playstation
+        path: fw
+    - name: Publish to release v1.0
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GH_REPO: ${{ github.repository }}
+      run: |
+        BIN=$(find fw -name 'BlueRetro*.bin' | head -n 1)
+        cp "$BIN" ReLiveBT_PS1.bin
+        gh release upload v1.0 ReLiveBT_PS1.bin --clobber
