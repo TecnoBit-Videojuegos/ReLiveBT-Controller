@@ -29,13 +29,6 @@ Permite usar controles Bluetooth modernos (Wii, Switch, PS3, PS4, PS5, Xbox One,
 
 El resto de las consolas de BlueRetro siguen en el código, pero no se compilan ni se prueban en este fork.
 
-## Cómo obtener el firmware
-
-1. Entra a la pestaña **Actions** de este repositorio.
-2. Abre la ejecución más reciente de **build**.
-3. En la sección **Artifacts**, descarga el de tu consola (por ejemplo `hw2_playstation`).
-
-Cada descarga incluye `bootloader.bin`, `partition-table.bin`, `ota_data_initial.bin` y el firmware `BlueRetro...bin`.
 
 ## Notas de desarrollo
 
