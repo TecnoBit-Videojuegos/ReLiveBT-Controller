@@ -130,6 +130,14 @@ menu "BlueRetro"
 
     endchoice
 
+    config BLUERETRO_PS2
+        bool "PS2 (boton de la consola por GPIO13)"
+        depends on BLUERETRO_SYSTEM_PSX_PS2
+        default n
+        help
+            PCB para PS2 fat y slim: GPIO13 prende, resetea y apaga
+            imitando el boton de la consola. Dejar apagado para PS1.
+
     config BLUERETRO_SGC
         bool "SGC (Sleek GameCube: boton touch + LED de estado)"
         depends on BLUERETRO_SYSTEM_GC
