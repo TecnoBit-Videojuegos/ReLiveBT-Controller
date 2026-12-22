@@ -48,7 +48,12 @@
 
 #define POWER_OFF_ALT_PIN 12
 
+/* En SNES el GPIO18 es el reloj del control 2: el zumbador va en GPIO27 */
+#ifdef CONFIG_BLUERETRO_SYSTEM_SNES
+#define PIEZO_PIN 27
+#else
 #define PIEZO_PIN 18
+#endif
 
 #define TOUCH_PWR_PIN 21
 
