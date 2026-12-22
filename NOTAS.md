@@ -34,8 +34,19 @@ Cómo está hecho:
 ## PS2 (`ps2`)
 
 GPIO13 va a la línea RESET de la consola (open drain: 3.3V en reposo, 0V = pulsado). Toque corto: prende o resetea. Mantenido 2.5s: apaga. GPIO39 lee los 3.3V de la Memory Card. Código dentro de `#ifdef CONFIG_BLUERETRO_PS2`.
-Probado en consola: prender, apagar, reset y sincronización. Pendiente: botón touch en GPIO0 (ojo: en 0V al arrancar, el ESP32 no inicia).
-Cada cambio en `master` publica `ReLiveBT_PS1.bin` y `ReLiveBT_PS2.bin` en la versión `v1.0`; la web `relivebt-flash` descarga de ahí.
+Probado en consola: prender, apagar, reset y sincronización. Cada cambio en `master` publica `ReLiveBT_PS1.bin` y `ReLiveBT_PS2.bin` en la versión `v1.0`; la web `relivebt-flash` descarga de ahí.
+
+## SNES (`snes`), SNES y SNES Jr
+
+Mismo firmware para ambas. Zumbador en GPIO27 (GPIO18 es P2_CLK). Se compila, pero **no se publica** hasta probarlo en la PCB nueva.
+
+Cambios para la PCB nueva:
+- Zumbador a GPIO27 (hoy sin conectar).
+- Resistencia de 1k entre GPIO13 y base de Q1, y entre GPIO16 y base de Q2; 10k de cada base a GND.
+- U3 por 74AHCT125 (U1 se queda en 74AHC125).
+- PDS (GPIO39): máximo 3.3V.
+- `RESET_SWITCH` (GPIO0): el reset de consola del firmware sale por GPIO14.
+- Revisar pines FB y GND del MP1584 contra su hoja de datos.
 
 ## Por qué se separó así (no deshacer)
 
