@@ -27,7 +27,7 @@ Permite usar controles Bluetooth modernos (Wii, Switch, PS3, PS4, PS5, Xbox One,
 | `n64` | Nintendo 64 | `configs/hw2/n64` |
 | `playstation` | PlayStation 1 | `configs/hw2/playstation` |
 | `ps2` | PlayStation 2 fat y slim | `configs/hw2/ps2` |
-| `snes` | SNES y SNES Jr (sin publicar, falta probar) | `configs/hw2/snes` |
+| `snes` | SNES y SNES Jr | `configs/hw2/snes` |
 | `sgc` | Sleek GameCube | `configs/hw2/sgc` |
 
 El resto de las consolas de BlueRetro siguen en el código, pero no se compilan ni se prueban en este fork.

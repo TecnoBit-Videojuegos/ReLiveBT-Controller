@@ -39,13 +39,13 @@ El `pytest` en rojo de los Pull Request es conocido y no afecta al firmware.
 ## PS2 (`ps2`)
 
 GPIO13 va a la línea RESET de la consola (open drain: 3.3V en reposo, 0V = pulsado). Toque corto: prende o resetea. Mantenido 2.5s: apaga. GPIO39 lee los 3.3V de la Memory Card. Código dentro de `#ifdef CONFIG_BLUERETRO_PS2`.
-Probado en consola: prender, apagar, reset y sincronización. Cada cambio en `master` publica `ReLiveBT_PS1.bin` y `ReLiveBT_PS2.bin` en la versión `v1.0`; la web `relivebt-flash` descarga de ahí.
+Probado en consola: prender, apagar, reset y sincronización. Cada cambio en `master` publica `ReLiveBT_PS1.bin`, `ReLiveBT_PS2.bin` y `ReLiveBT_SNES.bin` en la versión `v1.0`; la web `relivebt-flash` descarga de ahí.
 
 ## SNES (`snes`), SNES y SNES Jr
 
-Mismo firmware para ambas. Zumbador en GPIO27 (GPIO18 es P2_CLK). Se compila, pero **no se publica** hasta probarlo en la PCB nueva.
+Mismo firmware para ambas. Zumbador en GPIO27 (GPIO18 es P2_CLK). Probado en la PCB nueva: funciona todo.
 
-Cambio para la PCB nueva: zumbador a GPIO27 (hoy sin conectar).
+La PCB nueva lleva el zumbador en GPIO27.
 Relé, divisor PDS, U3 y fuente están probados y se quedan como están. El reset no se usa en SNES.
 
 ## Por qué se separó así (no deshacer)
@@ -79,7 +79,7 @@ PlayStation usa los pines 34, 33, 32, 19, 21, 5, 26, 27, 22, 25, 12 y 15. El 23 
 - [ ] Probar GameCube normal y SGC.
 - [x] README propio.
 - [x] PS2 probado en consola y publicado.
-- [ ] SNES: probar en la PCB nueva y después publicar `ReLiveBT_SNES.bin`.
+- [x] SNES probado en la PCB nueva y publicado.
 
 ## Reglas para no volver a tener choques
 
