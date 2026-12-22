@@ -11,7 +11,8 @@ Permite usar controles Bluetooth modernos (Wii, Switch, PS3, PS4, PS5, Xbox One,
 ## Qué cambia respecto a BlueRetro
 
 - **Nombre Bluetooth:** el adaptador se anuncia como "ReLiveBT".
-- **Soporte PlayStation (PS1/PS2) ajustado:** el botón extra usa GPIO23 en lugar de GPIO0.
+- **PlayStation 1:** el botón extra usa GPIO23 en lugar de GPIO0.
+- **PlayStation 2 (fat y slim):** firmware propio; GPIO13 imita el botón de la consola para prender, resetear y apagar.
 - **Sleek GameCube (SGC):** una versión de GameCube con funciones extra:
   - Botón touch de encendido.
   - LED de estado.
@@ -24,11 +25,17 @@ Permite usar controles Bluetooth modernos (Wii, Switch, PS3, PS4, PS5, Xbox One,
 |---|---|---|
 | `gamecube` | GameCube | `configs/hw2/gamecube` |
 | `n64` | Nintendo 64 | `configs/hw2/n64` |
-| `playstation` | PlayStation 1 / 2 | `configs/hw2/playstation` |
+| `playstation` | PlayStation 1 | `configs/hw2/playstation` |
+| `ps2` | PlayStation 2 fat y slim | `configs/hw2/ps2` |
+| `snes` | SNES y SNES Jr (sin publicar, falta probar) | `configs/hw2/snes` |
 | `sgc` | Sleek GameCube | `configs/hw2/sgc` |
 
 El resto de las consolas de BlueRetro siguen en el código, pero no se compilan ni se prueban en este fork.
 
+
+## Actualizar el firmware
+
+Desde Chrome en el [actualizador web](https://tecnobit-videojuegos.github.io/relivebt-flash/).
 
 ## Notas de desarrollo
 

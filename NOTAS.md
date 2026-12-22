@@ -1,6 +1,6 @@
 # Notas del proyecto ReLiveBT-Controller
 
-Fork de [BlueRetro](https://github.com/darthcloud/BlueRetro) (el original está archivado, ya no recibe cambios, así que no hay nada que sincronizar). Todo se edita y se compila desde la web de GitHub.
+Fork de [BlueRetro](https://github.com/darthcloud/BlueRetro) (el original está archivado, ya no recibe cambios, así que no hay nada que sincronizar). Se trabaja en una rama aparte (desde la carpeta local `/home/tecnobit/proyectos/ReLiveBT-Controller/`, en CachyOS), se abre un Pull Request para compilar, se prueba y solo entonces se hace Merge a `master`. GitHub compila; no hace falta compilar en la PC.
 
 ## Consolas que se compilan
 
@@ -13,6 +13,7 @@ El archivo `.github/workflows/build.yml` compila todas a la vez. Cada una sale c
 | `playstation` | PS1 | `configs/hw2/playstation` |
 | `ps2` | PS2 fat y slim | `configs/hw2/ps2` |
 | `sgc` | Sleek GameCube (GameCube + extras) | `configs/hw2/sgc` |
+| `snes` | SNES y SNES Jr | `configs/hw2/snes` |
 
 **Para agregar otra consola:** crear su archivo en `configs/hw2/` y escribir su nombre en la lista `br_config` de `build.yml`.
 
@@ -30,6 +31,10 @@ El archivo `.github/workflows/build.yml` compila todas a la vez. Cada una sale c
 Cómo está hecho:
 - **Botón extra:** en `main/system/manager.c`, `BOOT_BTN_PIN` vale 23 si la consola es PlayStation (`CONFIG_BLUERETRO_SYSTEM_PSX_PS2`) y 0 en el resto.
 - **Touch, LED y pantalla:** todo el código va dentro de `#ifdef CONFIG_BLUERETRO_SGC`. Esa opción solo se activa con la configuración `sgc` (definida en `main/Kconfig.projbuild`).
+
+Zumbador: GPIO18 en todas, excepto SNES (GPIO27). El botón extra no se lleva en PS2 ni en SNES.
+El módulo touch opcional de PS2 se vende aparte y no requiere cambios de firmware.
+El `pytest` en rojo de los Pull Request es conocido y no afecta al firmware.
 
 ## PS2 (`ps2`)
 
@@ -60,7 +65,8 @@ PlayStation usa los pines 34, 33, 32, 19, 21, 5, 26, 27, 22, 25, 12 y 15. El 23 
 - `main/system/manager.c`: botón extra, touch, LED de estado, aviso a la pantalla.
 - `main/display_bridge.c` y `.h`: comunicación UART con la pantalla.
 - `main/main.c`: arranca la pantalla solo en SGC.
-- `main/Kconfig.projbuild`: opción `BLUERETRO_SGC`.
+- `main/Kconfig.projbuild`: opciones `BLUERETRO_SGC` y `BLUERETRO_PS2`.
+- `configs/hw2/ps2`: configuración de PS2.
 - `main/adapter/adapter.c`, `gameid.c`, `main/wired/nsi.c`: ID del juego y datos de la SD.
 - `main/bluetooth/hci.c` y `host.c`: ajustes de Bluetooth.
 - `configs/hw2/sgc`: configuración de la Sleek GameCube.
@@ -71,7 +77,9 @@ PlayStation usa los pines 34, 33, 32, 19, 21, 5, 26, 27, 22, 25, 12 y 15. El 23 
 - [x] Botón extra, touch, LED y pantalla separados por consola.
 - [x] Probar en hardware el firmware de PS: botón en GPIO23, puerto 2 y que la consola no se encienda o apague sola.
 - [ ] Probar GameCube normal y SGC.
-- [ ] Reemplazar el README (todavía es el de BlueRetro).
+- [x] README propio.
+- [x] PS2 probado en consola y publicado.
+- [ ] SNES: probar en la PCB nueva y después publicar `ReLiveBT_SNES.bin`.
 
 ## Reglas para no volver a tener choques
 
