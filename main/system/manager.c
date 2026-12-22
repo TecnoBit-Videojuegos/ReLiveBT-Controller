@@ -69,6 +69,14 @@
 
 #define INHIBIT_CNT 200
 
+#ifdef CONFIG_BLUERETRO_PS2
+/* PS2 fat y slim: GPIO13 va a la linea RESET de la consola (3.3V en reposo,
+   0V = boton pulsado). Toque corto: prende o resetea. Mantenido: apaga. */
+#define PS2_BTN_SHORT_MS 200
+#define PS2_BTN_HOLD_MS 2500
+#define PS2_SENSE_TIMEOUT_MS 3000
+#endif
+
 typedef void (*sys_mgr_cmd_t)(void);
 
 enum {
@@ -210,6 +218,10 @@ static void internal_flag_init(void) {
     }
 #else
     hw_config.external_adapter = 1;
+#endif
+#ifdef CONFIG_BLUERETRO_PS2
+    /* La PCB de PS2 siempre es interna: el estado se lee en GPIO39 */
+    hw_config.external_adapter = 0;
 #endif
     if (hw_config.external_adapter) {
         printf("# %s: External adapter\n", __FUNCTION__);
@@ -595,7 +607,28 @@ static void sys_mgr_task(void *arg) {
     }
 }
 
+#ifdef CONFIG_BLUERETRO_PS2
+static void ps2_press(uint32_t ms) {
+    gpio_set_level(POWER_ON_PIN, 0);
+    vTaskDelay(ms / portTICK_PERIOD_MS);
+    gpio_set_level(POWER_ON_PIN, 1);
+}
+
+/* Espera a que GPIO39 confirme el cambio, para no pulsar dos veces */
+static void ps2_wait_power(int32_t state) {
+    for (uint32_t t = 0; t < PS2_SENSE_TIMEOUT_MS && sys_mgr_get_power() != state; t += 10) {
+        vTaskDelay(10 / portTICK_PERIOD_MS);
+    }
+}
+#endif
+
 static void sys_mgr_reset(void) {
+#ifdef CONFIG_BLUERETRO_PS2
+    if (sys_mgr_get_power()) {
+        ps2_press(PS2_BTN_SHORT_MS);
+    }
+    return;
+#endif
     set_reset(0);
     vTaskDelay(hw_config.reset_pin_pulse_ms / portTICK_PERIOD_MS);
     set_reset(1);
@@ -634,6 +667,15 @@ static void beep_power_off(void) {
 }
 
 static void sys_mgr_power_on(void) {
+#ifdef CONFIG_BLUERETRO_PS2
+    /* Si ya esta prendida, un toque corto la resetearia */
+    if (!sys_mgr_get_power()) {
+        beep_power_on();
+        ps2_press(PS2_BTN_SHORT_MS);
+        ps2_wait_power(1);
+    }
+    return;
+#endif
     beep_power_on();
     set_power_on(1);
     if (!hw_config.power_pin_is_hold) {
@@ -643,6 +685,16 @@ static void sys_mgr_power_on(void) {
 }
 
 static void sys_mgr_power_off(void) {
+#ifdef CONFIG_BLUERETRO_PS2
+    /* Si ya esta apagada, pulsar el boton la prenderia */
+    if (sys_mgr_get_power()) {
+        beep_power_off();
+        bt_host_disconnect_all();
+        ps2_press(PS2_BTN_HOLD_MS);
+        ps2_wait_power(0);
+    }
+    return;
+#endif
     beep_power_off();
     bt_host_disconnect_all();
 #ifdef CONFIG_BLUERETRO_HW2
@@ -932,6 +984,11 @@ void sys_mgr_init(uint32_t package) {
         io_conf.mode = GPIO_MODE_OUTPUT;
     }
     set_power_on(0);
+#ifdef CONFIG_BLUERETRO_PS2
+    /* Open drain en reposo: solo tira a 0V, nunca inyecta voltaje */
+    gpio_set_level(POWER_ON_PIN, 1);
+    io_conf.mode = GPIO_MODE_OUTPUT_OD;
+#endif
     io_conf.pin_bit_mask = 1ULL << POWER_ON_PIN;
     gpio_config(&io_conf);
 

@@ -10,7 +10,8 @@ El archivo `.github/workflows/build.yml` compila todas a la vez. Cada una sale c
 |---|---|---|
 | `gamecube` | GameCube normal | `configs/hw2/gamecube` |
 | `n64` | Nintendo 64 | `configs/hw2/n64` |
-| `playstation` | PS1 / PS2 | `configs/hw2/playstation` |
+| `playstation` | PS1 | `configs/hw2/playstation` |
+| `ps2` | PS2 fat y slim | `configs/hw2/ps2` |
 | `sgc` | Sleek GameCube (GameCube + extras) | `configs/hw2/sgc` |
 
 **Para agregar otra consola:** crear su archivo en `configs/hw2/` y escribir su nombre en la lista `br_config` de `build.yml`.
@@ -29,6 +30,11 @@ El archivo `.github/workflows/build.yml` compila todas a la vez. Cada una sale c
 Cómo está hecho:
 - **Botón extra:** en `main/system/manager.c`, `BOOT_BTN_PIN` vale 23 si la consola es PlayStation (`CONFIG_BLUERETRO_SYSTEM_PSX_PS2`) y 0 en el resto.
 - **Touch, LED y pantalla:** todo el código va dentro de `#ifdef CONFIG_BLUERETRO_SGC`. Esa opción solo se activa con la configuración `sgc` (definida en `main/Kconfig.projbuild`).
+
+## PS2 (`ps2`)
+
+GPIO13 va a la línea RESET de la consola (open drain: 3.3V en reposo, 0V = pulsado). Toque corto: prende o resetea. Mantenido 2.5s: apaga. GPIO39 lee los 3.3V de la Memory Card. Código dentro de `#ifdef CONFIG_BLUERETRO_PS2`.
+Pendiente: botón touch en GPIO0 (ojo: en 0V al arrancar, el ESP32 no inicia) y probar en consola.
 
 ## Por qué se separó así (no deshacer)
 
