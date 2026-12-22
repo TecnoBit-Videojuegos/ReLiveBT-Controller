@@ -34,7 +34,8 @@ Cómo está hecho:
 ## PS2 (`ps2`)
 
 GPIO13 va a la línea RESET de la consola (open drain: 3.3V en reposo, 0V = pulsado). Toque corto: prende o resetea. Mantenido 2.5s: apaga. GPIO39 lee los 3.3V de la Memory Card. Código dentro de `#ifdef CONFIG_BLUERETRO_PS2`.
-Pendiente: botón touch en GPIO0 (ojo: en 0V al arrancar, el ESP32 no inicia) y probar en consola.
+Probado en consola: prender, apagar, reset y sincronización. Pendiente: botón touch en GPIO0 (ojo: en 0V al arrancar, el ESP32 no inicia).
+Cada cambio en `master` publica `ReLiveBT_PS1.bin` y `ReLiveBT_PS2.bin` en la versión `v1.0`; la web `relivebt-flash` descarga de ahí.
 
 ## Por qué se separó así (no deshacer)
 

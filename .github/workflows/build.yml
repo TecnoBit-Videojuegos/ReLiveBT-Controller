@@ -63,6 +63,11 @@ jobs:
       with:
         name: hw2_playstation
         path: fw
+    - name: Download PS2 firmware
+      uses: actions/download-artifact@v4
+      with:
+        name: hw2_ps2
+        path: fw-ps2
     - name: Publish to release v1.0
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -71,3 +76,6 @@ jobs:
         BIN=$(find fw -name 'BlueRetro*.bin' | head -n 1)
         cp "$BIN" ReLiveBT_PS1.bin
         gh release upload v1.0 ReLiveBT_PS1.bin --clobber
+        BIN=$(find fw-ps2 -name 'BlueRetro*.bin' | head -n 1)
+        cp "$BIN" ReLiveBT_PS2.bin
+        gh release upload v1.0 ReLiveBT_PS2.bin --clobber
