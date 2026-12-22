@@ -40,13 +40,8 @@ Probado en consola: prender, apagar, reset y sincronización. Cada cambio en `ma
 
 Mismo firmware para ambas. Zumbador en GPIO27 (GPIO18 es P2_CLK). Se compila, pero **no se publica** hasta probarlo en la PCB nueva.
 
-Cambios para la PCB nueva:
-- Zumbador a GPIO27 (hoy sin conectar).
-- Resistencia de 1k entre GPIO13 y base de Q1, y entre GPIO16 y base de Q2; 10k de cada base a GND.
-- U3 por 74AHCT125 (U1 se queda en 74AHC125).
-- PDS (GPIO39): máximo 3.3V.
-- `RESET_SWITCH` (GPIO0): el reset de consola del firmware sale por GPIO14.
-- Revisar pines FB y GND del MP1584 contra su hoja de datos.
+Cambio para la PCB nueva: zumbador a GPIO27 (hoy sin conectar).
+Relé, divisor PDS, U3 y fuente están probados y se quedan como están. El reset no se usa en SNES.
 
 ## Por qué se separó así (no deshacer)
 
